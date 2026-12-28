@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b5e">
+  <title>Weather Home – Drulovka</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#14283a;background:#edf4f8}
+    *{box-sizing:border-box}body{margin:0}.wrap{max-width:900px;margin:auto;padding:18px}
+    header{background:#173b5e;color:white;padding:22px;border-radius:18px}
+    h1{margin:0 0 5px;font-size:1.55rem}.muted{opacity:.8}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+    .card{background:white;border-radius:16px;padding:16px;box-shadow:0 2px 12px #16334a12}
+    .big{font-size:2rem;font-weight:700}.small{font-size:.9rem;color:#526575}
+    button{border:0;border-radius:12px;background:#1769aa;color:white;padding:11px 15px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}
+    button.secondary{background:#dceaf4;color:#173b5e}#map{height:340px;border-radius:16px;overflow:hidden}
+    #status{margin-top:8px}.alert{background:#fff5d8}.footer{font-size:.82rem;color:#536879;margin:16px 2px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌦️ Weather Home</h1>
+    <div class="muted">Vreme in padavinski radar – Drulovka, Kranj</div>
+  </header>
+  <div class="grid">
+    <section class="card"><div class="small">Trenutna temperatura</div><div class="big" id="temp">—</div><div class="small" id="condition">Pridobivam podatke …</div></section>
+    <section class="card"><div class="small">Padavine zdaj</div><div class="big" id="rain">—</div><div class="small" id="wind">Veter: —</div></section>
+    <section class="card alert"><div><b>Opozorila</b></div><p id="alertText">Podatki se nalagajo.</p><button id="notify">Vklopi obvestila</button></section>
+  </div>
+  <section class="card">
+    <h2>Padavinski radar</h2>
+    <p class="small">Radar prikazuje zadnje razpoložljive posnetke. Ne zagotavlja napovedi padavin 15 minut vnaprej.</p>
+    <div id="map"></div>
+    <button id="refresh" class="secondary">Osveži podatke</button>
+    <div id="status" class="small"></div>
+  </section>
+  <p class="footer">Podatki: Open-Meteo in RainViewer; zemljevid: OpenStreetMap. Lokacija je približna. Za zanesljiva obvestila, ko je aplikacija zaprta, je potrebna dodatna strežniška nastavitev.</p>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>
