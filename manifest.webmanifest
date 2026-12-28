@@ -1,0 +1,10 @@
+{
+  "name": "Weather Home – Drulovka",
+  "short_name": "Weather Home",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#edf4f8",
+  "theme_color": "#173b5e",
+  "description": "Vreme in padavinski radar za Drulovko pri Kranju.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
